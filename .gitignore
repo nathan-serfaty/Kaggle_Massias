@@ -1,0 +1,13 @@
+# Kaggle data (large, licensed CC BY-NC-SA): download it from the competition page
+data/*.parquet
+data/*.csv
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# Archives (the Kaggle data zip is far over the GitHub size limit)
+*.zip
