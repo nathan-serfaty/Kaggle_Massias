@@ -8,29 +8,42 @@ The train logs only tell us who cancelled BEFORE 2018-11-20, so we reproduce the
 task inside the training period with snapshots: at a date T we compute features
 from events before T, keep users still subscribed at T, and label them 1 if they
 cancel in [T, T + 10 days).
+
+Push 2: one snapshot per day (15 Oct -> 10 Nov) instead of one per week. Each user
+appears in up to 27 snapshots, so the model sees about 5x more (correlated) examples
+and every day of the week; validation must therefore split by user.
 """
 import pandas as pd
+from joblib import Parallel, delayed
 
 from features import build_features, churn_dates
 
 HORIZON_DAYS = 10
 CUTOFF = pd.Timestamp("2018-11-20 00:00:01")   # just after the last logged event
-# Snapshot dates: weekly, the last one ends exactly at the cutoff (10 Nov + 10 days)
-SNAPSHOT_DATES = ["2018-10-13", "2018-10-20", "2018-10-27", "2018-11-03", "2018-11-10"]
+# Daily snapshots. The first one keeps two weeks of history; the last one (10 Nov) ends exactly at the cutoff.
+SNAPSHOT_DATES = [d.strftime("%Y-%m-%d") for d in pd.date_range("2018-10-15", "2018-11-10", freq="D")]
+
+
+def alive_at(events, date, cancel=None):
+    """Features at `date` of the users still subscribed at that date (no label)."""
+    T = pd.Timestamp(date)
+    cancel = churn_dates(events) if cancel is None else cancel
+    S = build_features(events, T)
+    return S.loc[~S.index.isin(cancel[cancel < T].index)].copy()
 
 
 def make_snapshot(events, cancel, date, horizon=HORIZON_DAYS):
     """Features at `date` + label 'cancels within `horizon` days'."""
     T = pd.Timestamp(date)
-    S = build_features(events, T)
-    S = S.loc[~S.index.isin(cancel[cancel < T].index)].copy()   # still subscribed at T
+    S = alive_at(events, T, cancel)
     c = cancel.reindex(S.index)                                  # cancellation date or NaT
     S["target"] = ((c >= T) & (c < T + pd.Timedelta(days=horizon))).astype(int)
     S["snapshot"] = T
     return S
 
 
-def make_training_set(events, dates=SNAPSHOT_DATES, horizon=HORIZON_DAYS):
-    """Stack the snapshots. A user appears once per snapshot (validate with GroupKFold)."""
+def make_training_set(events, dates=SNAPSHOT_DATES, horizon=HORIZON_DAYS, n_jobs=5):
+    """Stack the snapshots (built in parallel). A user appears once per snapshot."""
     cancel = churn_dates(events)
-    return pd.concat([make_snapshot(events, cancel, d, horizon) for d in dates])
+    parts = Parallel(n_jobs=n_jobs)(delayed(make_snapshot)(events, cancel, d, horizon) for d in dates)
+    return pd.concat(parts)
