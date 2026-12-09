@@ -6,8 +6,9 @@ Usage:
     python src/train_predict.py                     # data in ./data, writes submissions/submission.csv
     CHURN_DATA=/path/to/data python src/train_predict.py
     CHURN_OUT=/path/to/folder python src/train_predict.py  # folder for submission.csv
-    python src/train_predict.py --skip-validation   # train + predict only (uses SHARE_VALIDATED)
-    python src/train_predict.py --test-share 0.40   # force the share of test users flagged
+    python src/train_predict.py --skip-validation   # train + predict only
+    python src/train_predict.py --test-share 0.40   # flag another share of the test users
+    python src/train_predict.py --derived           # flag the share given by the score threshold (step 3)
 
 Runtime: about 13 minutes on a 10-core laptop, validation included.
 
@@ -19,8 +20,13 @@ How many users to flag (the metric is balanced accuracy, so this matters as much
      (same history length);
   3. the threshold is applied as is to the test users. They are more active than the
      train users (more songs and more risk pages per day), so they score higher and the
-     same threshold flags more of them (about 50%). This is consistent with the public
-     leaderboard of push 1, where flagging 47% scored better than 30% or 60%.
+     same threshold flags more of them;
+  4. the validated optimum is flat (28-32% flag almost the same balanced accuracy) and,
+     depending on where in it we stand, step 3 flags 45 to 50% of the test users. We
+     flag TEST_SHARE = 47%, the middle of this range, which is also the best share found
+     on the public leaderboard with the push 1 model (30% -> 0.661, 47% -> 0.688,
+     60% -> 0.666). The first push 2 submission used step 3 directly (49.8% flagged,
+     public score 0.68872).
 """
 import argparse
 import os
@@ -44,6 +50,8 @@ N_FOLDS = 5
 SHARES = np.round(np.arange(0.15, 0.605, 0.01), 2)
 # Best share found by validate() (used with --skip-validation)
 SHARE_VALIDATED = 0.32
+# Share of test users predicted as churners (see step 4 above)
+TEST_SHARE = 0.47
 
 
 def validate(train):
@@ -90,8 +98,10 @@ def validate(train):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-validation", action="store_true")
-    parser.add_argument("--test-share", type=float, default=None,
-                        help="flag exactly this share of the test users instead of using the threshold")
+    parser.add_argument("--test-share", type=float, default=TEST_SHARE,
+                        help="share of the test users predicted as churners")
+    parser.add_argument("--derived", action="store_true",
+                        help="use the score threshold from validation instead of a fixed share")
     args = parser.parse_args()
     t0 = time.time()
 
@@ -116,11 +126,10 @@ def main():
     sample = pd.read_csv(DATA / "example_submission.csv")
     # Test ids with no logged-in activity (one pseudo user holding all logged-out events) -> lowest risk
     score = pd.Series(model.score(X_test), index=X_test.index).reindex(sample["id"].astype(str)).fillna(0).to_numpy()
-    if args.test_share is None:
-        threshold = np.quantile(model.score(reference), 1 - share)
-        print(f"threshold = score of the riskiest {share:.0%} of the {len(reference)} reference users")
-    else:
-        threshold = np.quantile(score, 1 - args.test_share)
+    derived = np.quantile(model.score(reference), 1 - share)
+    print(f"score threshold of the riskiest {share:.0%} of the {len(reference)} reference users "
+          f"-> flags {(score >= derived).mean():.1%} of the test users")
+    threshold = derived if args.derived else np.quantile(score, 1 - args.test_share)
     sub = pd.DataFrame({"id": sample["id"], "target": (score >= threshold).astype(int)})
     assert len(sub) == len(sample) and sub["target"].isin([0, 1]).all()
     OUT.mkdir(parents=True, exist_ok=True)
