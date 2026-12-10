@@ -9,9 +9,13 @@ task inside the training period with snapshots: at a date T we compute features
 from events before T, keep users still subscribed at T, and label them 1 if they
 cancel in [T, T + 10 days).
 
-Push 2: one snapshot per day (15 Oct -> 10 Nov) instead of one per week. Each user
-appears in up to 27 snapshots, so the model sees about 5x more (correlated) examples
-and every day of the week; validation must therefore split by user.
+Push 2: one snapshot per day instead of one per week. Each user appears in many
+snapshots, so the model sees many more (correlated) examples and every day of the
+week; validation must therefore split by user.
+
+Push 4: the snapshots start on 8 Oct (one week of history) instead of 15 Oct: 34
+snapshots instead of 27. The early October cancellations become positive examples,
+and held-out AUC improves slightly (+0.001, see train_predict.py).
 """
 import pandas as pd
 from joblib import Parallel, delayed
@@ -20,8 +24,8 @@ from features import build_features, churn_dates
 
 HORIZON_DAYS = 10
 CUTOFF = pd.Timestamp("2018-11-20 00:00:01")   # just after the last logged event
-# Daily snapshots. The first one keeps two weeks of history; the last one (10 Nov) ends exactly at the cutoff.
-SNAPSHOT_DATES = [d.strftime("%Y-%m-%d") for d in pd.date_range("2018-10-15", "2018-11-10", freq="D")]
+# Daily snapshots. The first one keeps one week of history; the last one (10 Nov) ends exactly at the cutoff.
+SNAPSHOT_DATES = [d.strftime("%Y-%m-%d") for d in pd.date_range("2018-10-08", "2018-11-10", freq="D")]
 
 
 def alive_at(events, date, cancel=None):
