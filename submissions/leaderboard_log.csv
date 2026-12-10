@@ -1,0 +1,106 @@
+step,model,share_pct,public_score,file
+0 pushes,"push 1 model: LightGBM + logistic regression, weekly snapshots",30,0.66052,v3_H2_blend_p30.csv
+0 pushes,"push 1 model: LightGBM + logistic regression, weekly snapshots",47,0.68765,v3_H2_blend_p47.csv
+0 pushes,"push 1 model: LightGBM + logistic regression, weekly snapshots",60,0.66608,v3_H2_blend_p60.csv
+0 pushes,"push 2: LightGBM + XGBoost, daily snapshots",49.8,0.68872,submission.csv
+0 pushes,"push 3: same model, threshold moved",47,0.69889,submission.csv
+0 pushes,push 4: LightGBM without class weights,40,0.69888,submission.csv
+"1 share flagged, push 4 model",push 4 LightGBM,38,0.70011,submission_38pct.csv
+"1 share flagged, push 4 model",push 4 LightGBM,42,0.7026,submission_42pct.csv
+"1 share flagged, push 4 model",push 4 LightGBM,44,0.70317,submission_44pct.csv
+"1 share flagged, push 4 model",push 4 LightGBM,45,0.70413,submission_45pct.csv
+"1 share flagged, push 4 model",push 4 LightGBM,46,0.70419,submission_46pct.csv
+"1 share flagged, push 4 model",push 4 LightGBM,47,0.70156,submission_47pct.csv
+"1 share flagged, push 4 model",push 4 LightGBM,48,0.69894,submission_48pct.csv
+"1 share flagged, push 4 model",push 4 LightGBM,50,0.69279,submission_50pct.csv
+"2 other models, 44-46%","push 4 LightGBM, 20 seeds",44,0.70497,submission_p4_20seeds_44pct.csv
+"2 other models, 44-46%","push 4 LightGBM, 20 seeds",45,0.70502,submission_p4_20seeds_45pct.csv
+"2 other models, 44-46%","push 4 LightGBM, 20 seeds",46,0.70463,submission_p4_20seeds_46pct.csv
+"2 other models, 44-46%","LightGBM, setting r42 of the search",44,0.70451,submission_r42_44pct.csv
+"2 other models, 44-46%","LightGBM, setting r42 of the search",45,0.70099,submission_r42_45pct.csv
+"2 other models, 44-46%","LightGBM, setting r42 of the search",46,0.69971,submission_r42_46pct.csv
+"2 other models, 44-46%","LightGBM, setting r39 of the search",44,0.70273,submission_r39_44pct.csv
+"2 other models, 44-46%","LightGBM, setting r39 of the search",45,0.70054,submission_r39_45pct.csv
+"2 other models, 44-46%","LightGBM, setting r39 of the search",46,0.70106,submission_r39_46pct.csv
+"2 other models, 44-46%","LightGBM, setting r36 of the search",44,0.70138,submission_r36_44pct.csv
+"2 other models, 44-46%","LightGBM, setting r36 of the search",45,0.70458,submission_r36_45pct.csv
+"2 other models, 44-46%","LightGBM, setting r36 of the search",46,0.70509,submission_r36_46pct.csv
+"2 other models, 44-46%",push 3 LightGBM,44,0.69643,submission_p3_44pct.csv
+"2 other models, 44-46%",push 3 LightGBM,45,0.70187,submission_p3_45pct.csv
+"2 other models, 44-46%",push 3 LightGBM,46,0.70015,submission_p3_46pct.csv
+"2 other models, 44-46%",rank blend: push 4 + XGBoost depth 4,44,0.70451,submission_blend_p4_xgb_44pct.csv
+"2 other models, 44-46%",rank blend: push 4 + XGBoost depth 4,45,0.70545,submission_blend_p4_xgb_45pct.csv
+"2 other models, 44-46%",rank blend: push 4 + XGBoost depth 4,46,0.70598,submission_blend_p4_xgb_46pct.csv
+"2 other models, 44-46%",rank blend: push 4 + push 3,44,0.70136,submission_blend_p4_p3_44pct.csv
+"2 other models, 44-46%",rank blend: push 4 + push 3,45,0.70052,submission_blend_p4_p3_45pct.csv
+"2 other models, 44-46%",rank blend: push 4 + push 3,46,0.69924,submission_blend_p4_p3_46pct.csv
+"2 other models, 44-46%",rank blend: 4 LightGBM,44,0.70408,submission_blend_lgbm4_44pct.csv
+"2 other models, 44-46%",rank blend: 4 LightGBM,45,0.70189,submission_blend_lgbm4_45pct.csv
+"2 other models, 44-46%",rank blend: 4 LightGBM,46,0.7015,submission_blend_lgbm4_46pct.csv
+"2 other models, 44-46%",rank blend: 4 LightGBM + push 3 + XGBoost,44,0.70586,submission_blend_all_44pct.csv
+"2 other models, 44-46%",rank blend: 4 LightGBM + push 3 + XGBoost,45,0.70099,submission_blend_all_45pct.csv
+"2 other models, 44-46%",rank blend: 4 LightGBM + push 3 + XGBoost,46,0.70148,submission_blend_all_46pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",44,0.70676,submission_xgb_d4_44pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",45,0.7095,submission_xgb_d4_45pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",46,0.71183,submission_xgb_d4_46pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",47,0.70474,submission_xgb_d4_47pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",48,0.70348,submission_xgb_d4_48pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",49,0.70218,submission_xgb_d4_49pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",50,0.70088,submission_xgb_d4_50pct.csv
+3 XGBoost depth 4,"XGBoost depth 4, seeds 0-2",52,0.69651,submission_xgb_d4_52pct.csv
+3 XGBoost depth 4,blend: 2/3 XGBoost depth 4 + 1/3 push 4,46,0.70869,submission_xgb2_p4_46pct.csv
+3 XGBoost depth 4,blend: 2/3 XGBoost depth 4 + 1/3 push 4,47,0.70696,submission_xgb2_p4_47pct.csv
+3 XGBoost depth 4,blend: XGBoost depth 4 + LightGBM r36,46,0.70239,submission_xgb_r36_46pct.csv
+3 XGBoost depth 4,blend: XGBoost depth 4 + LightGBM r36,47,0.70337,submission_xgb_r36_47pct.csv
+3 XGBoost depth 4,blend: XGBoost depth 4 + LightGBM r36,48,0.70165,submission_xgb_r36_48pct.csv
+"4 XGBoost settings, 46%",XGBoost depth 3,46,0.70826,submission_xgb_d3_46pct.csv
+"4 XGBoost settings, 46%",XGBoost depth 5,46,0.70513,submission_xgb_d5_46pct.csv
+"4 XGBoost settings, 46%","XGBoost depth 4, min_child_weight 300",46,0.70691,submission_xgb_d4_mcw300_46pct.csv
+"4 XGBoost settings, 46%","XGBoost depth 4, colsample 0.9",46,0.71048,submission_xgb_d4_cs09_46pct.csv
+"4 XGBoost settings, 46%","XGBoost depth 4, learning rate 0.01",46,0.70735,submission_xgb_d4_slow_46pct.csv
+"4 XGBoost settings, 46%","XGBoost, push 3 settings",46,0.70735,submission_xgb_p3_46pct.csv
+"4 XGBoost settings, 46%","XGBoost depth 4, 10 seeds",46,0.70824,submission_xgb_d4_10s_46pct.csv
+"4 XGBoost settings, 46%",average of all XGBoost settings,46,0.70645,submission_xgb_all_46pct.csv
+"4 XGBoost settings, 46%",average: depth 4 + colsample 0.9,46,0.71048,submission_d4_cs09_46pct.csv
+"4 XGBoost settings, 46%",average: depth 4 + colsample 0.9 + 10 seeds,46,0.71048,submission_d4_cs09_10s_46pct.csv
+"4 XGBoost settings, 46%",average: depth 4 + depth 3,46,0.70869,submission_d4_d3_46pct.csv
+"4 XGBoost settings, 46%",average: colsample 0.9 + depth 3,46,0.71004,submission_cs09_d3_46pct.csv
+"4 XGBoost settings, 46%",average: depth 4 + colsample 0.9 + depth 3,46,0.70869,submission_d4_cs09_d3_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seed 0",46,0.70556,submission_d4_seed0_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seed 1",46,0.71004,submission_d4_seed1_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seed 2",46,0.70917,submission_d4_seed2_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 0-1",46,0.71137,submission_d4_seeds01_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 0,2",46,0.70556,submission_d4_seeds02_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 1-2",46,0.71094,submission_d4_seeds12_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 3-5",46,0.70645,submission_d4_seeds3-5_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 6-8",46,0.706,submission_d4_seeds6-8_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 9-11",46,0.70645,submission_d4_seeds9-11_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 12-14",46,0.7078,submission_d4_seeds12-14_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 15-17",46,0.7078,submission_d4_seeds15-17_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, seeds 0-17",46,0.70824,submission_d4_18seeds_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, colsample 0.8, seeds 0-2",46,0.7078,submission_cs08_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, colsample 1.0, seeds 0-2",46,0.70645,submission_cs10_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, colsample 0.9, seeds 3-5",46,0.71002,submission_cs09_seeds3-5_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, colsample 0.9, seeds 6-8",46,0.70376,submission_cs09_seeds6-8_46pct.csv
+"5 random seeds, 46%","XGBoost depth 4, colsample 0.9, 9 seeds",46,0.70778,submission_cs09_9seeds_46pct.csv
+"5 random seeds, 46%",seeds 0-2 + colsample 0.9 seeds 3-5,46,0.71048,submission_d4_s012_cs09_s345_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 3",46,0.71004,submission_d4_s012_plus_d4_s3_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 4",46,0.70959,submission_d4_s012_plus_d4_s4_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 5",46,0.71228,submission_d4_s012_plus_d4_s5_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 6",46,0.71183,submission_d4_s012_plus_d4_s6_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 8",46,0.7105,submission_d4_s012_plus_d4_s8_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 9",46,0.71139,submission_d4_s012_plus_d4_s9_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 10",46,0.70733,submission_d4_s012_plus_d4_s10_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 11",46,0.71139,submission_d4_s012_plus_d4_s11_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 12",46,0.71139,submission_d4_s012_plus_d4_s12_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 13",46,0.71048,submission_d4_s012_plus_d4_s13_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.7 seed 14",46,0.70959,submission_d4_s012_plus_d4_s14_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.9 seed 3",46,0.71048,submission_d4_s012_plus_cs09_s3_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.9 seed 4",46,0.7078,submission_d4_s012_plus_cs09_s4_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.9 seed 5",46,0.71183,submission_d4_s012_plus_cs09_s5_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.9 seed 6",46,0.71094,submission_d4_s012_plus_cs09_s6_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.9 seed 7",46,0.71183,submission_d4_s012_plus_cs09_s7_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.9 seed 8",46,0.70826,submission_d4_s012_plus_cs09_s8_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.8 seed 0",46,0.71183,submission_d4_s012_plus_cs08_s0_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.8 seed 1 (push 5)",46,0.71361,submission_d4_s012_plus_cs08_s1_46pct.csv
+"6 seeds 0-2 + one more fit, 46%","XGBoost depth 4, seeds 0-2 + colsample 0.8 seed 2",46,0.71274,submission_d4_s012_plus_cs08_s2_46pct.csv

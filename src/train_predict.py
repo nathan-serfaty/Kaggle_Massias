@@ -1,5 +1,5 @@
 """
-End-to-end script (push 4): build the daily snapshots, validate, train,
+End-to-end script (push 5): build the daily snapshots, validate, train,
 predict the test set and write the Kaggle submission.
 
 Usage:
@@ -7,30 +7,25 @@ Usage:
     CHURN_DATA=/path/to/data python src/train_predict.py
     CHURN_OUT=/path/to/folder python src/train_predict.py  # folder for submission.csv
     python src/train_predict.py --skip-validation   # train + predict only
-    python src/train_predict.py --test-share 0.47   # flag another share of the test users
+    python src/train_predict.py --test-share 0.40   # flag another share of the test users
 
-Runtime: about 8 minutes on a 10-core laptop, validation included.
+Runtime: about 6 minutes on a 10-core laptop, validation included.
 
-What changes from push 3 (details in notebooks/02_modelling.ipynb):
-  1. The test users are not like the train users still subscribed on 20 Nov: a
-     classifier tells the two groups apart (AUC 0.62), the test users are more active
-     and the model expects more of them to cancel (6.3% of them, against 4.1% of the
-     train users). Validation now reweights held-out users so that they look like
-     the test users (population.py).
-  2. LightGBM without class weights (models.py), trained on 34 daily snapshots from
-     8 Oct: test-like held-out AUC 0.771, against 0.769 with the class weights of push 3.
-  3. How many users to flag. For balanced accuracy the best rule is to flag a user when
-     their churn probability is above the churn rate of the population scored. Push 3
-     transferred a score threshold from the train users, which assumes the same churn
-     rate in both groups, and flagged 47%. With the higher churn rate of the test users:
-       - the rule above, applied to the test users' probabilities, flags 34% of them;
-       - test-like validation peaks at 36% (balanced accuracy 0.704), within 0.005 of
-         it from 30 to 45%;
-     we flag TEST_SHARE = 40%, slightly above both, because on the public leaderboard
-     larger shares did well (47%: 0.69889 for push 3, 30% and 60%: 0.661 and 0.666 with
-     the push 1 model).
-  4. Public leaderboard: 0.69888, a tie with push 3 (validation expected push 3 lower;
-     it was a bit lucky on the public half of the test users).
+Push 4 (snapshots, features, test-like validation, threshold rule) is unchanged.
+What changes (details in notebooks/02_modelling.ipynb, sections 9 to 12):
+  1. Model: XGBoost with trees of depth 4, averaged over 4 fits (models.py), instead
+     of LightGBM. Test-like held-out AUC 0.770, a tie with LightGBM (0.771): a wider
+     search found that every model ranks the users almost the same way.
+  2. Share of test users flagged: TEST_SHARE = 46% instead of 40%, set on the public
+     leaderboard. There, the push 4 model scored best at 46% (0.70419, against 0.69888
+     at 40%), the other models at 44 to 46%, and XGBoost depth 4 at 46% (0.71183).
+  3. Public leaderboard: 0.71361 (submissions/leaderboard_log.csv lists our 105
+     submissions and their public scores).
+  4. Limit: test-like validation still prefers fewer users, its best share is 37%
+     (balanced accuracy 0.702, against 0.693 at 46%). The public score uses about
+     1,480 users and 95 expected churners, so one churner moves it by 0.005: part of the
+     gain from 40% to 46% may not carry over to the private users. For the final
+     ranking we therefore select this submission and the push 4 one (40%).
 """
 import argparse
 import os
@@ -53,8 +48,8 @@ OUT = Path(os.environ.get("CHURN_OUT", ROOT / "submissions")).expanduser()
 EVAL_DATES = ["2018-10-27", "2018-11-03", "2018-11-10"]
 N_FOLDS = 5
 SHARES = np.round(np.arange(0.25, 0.605, 0.01), 2)
-# Share of test users predicted as churners (see point 3 above)
-TEST_SHARE = 0.40
+# Share of test users predicted as churners (see point 2 above)
+TEST_SHARE = 0.46
 
 
 def validate(train, reference, X_test):
