@@ -54,6 +54,7 @@ TEST_SHARE = 0.46
 
 def validate(train, reference, X_test):
     """Held-out users, 5 folds, weighted to look like the test users.
+    Returns the mean test-like balanced accuracy for each share in SHARES.
 
     The folds split USERS: a user is never in training and evaluation at the same
     time, in any snapshot. Every other user stays in training, including those who
@@ -88,6 +89,7 @@ def validate(train, reference, X_test):
         f"{q:.0%} {b:.4f}" for q, b in zip(SHARES, mean_curve) if round(q * 100) % 5 == 0 or q == TEST_SHARE))
     print(f"-> best share: {SHARES[mean_curve.argmax()]:.0%} (BA {mean_curve.max():.4f}); "
           f"TEST_SHARE {TEST_SHARE:.0%}: BA {mean_curve[np.argmin(abs(SHARES - TEST_SHARE))]:.4f}")
+    return mean_curve
 
 
 def main():
